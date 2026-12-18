@@ -1,0 +1,16 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const {validate,writeQuery,readQuery} = require('../server/model.cjs')
+const row = {name:' Тест ',description:'Описание',starts:'2027-01-03',ends:'2027-02-01',venue_id:1,organizer_id:2,poster:1}
+test('Пробелы и лишние поля',()=>assert.deepEqual(validate('venues',{name:' X ',address:' Y ',id:1}),{name:'X',address:'Y'}))
+test('Почта',()=>assert.throws(()=>validate('organizers',{name:'X',email:'abc'})))
+for (const [k,v] of Object.entries({name:' ',starts:'2027-02-30',ends:'2027-01-01',venue_id:0,organizer_id:'2',poster:7,description:'x'.repeat(1501)}))
+  test('Отклоняет неверное поле '+k,()=>assert.throws(()=>validate('exhibitions',{...row,[k]:v})))
+test('Параметры SQL',()=>{
+  const data = validate('exhibitions',row)
+  const q = writeQuery('exhibitions',data,4)
+  assert.equal(q.values[0],'Тест')
+  assert.equal(q.values[7],4)
+  assert.ok(q.text.includes('WHERE id=$8') && !q.text.includes('Тест'))
+  assert.match(readQuery('exhibitions',true),/JOIN organizers/)
+})

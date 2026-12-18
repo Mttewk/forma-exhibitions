@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS venues (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(90) NOT NULL,
+  address VARCHAR(160) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS organizers (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(90) NOT NULL,
+  email VARCHAR(150) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS exhibitions (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(90) NOT NULL,
+  description VARCHAR(1500) NOT NULL,
+  starts DATE NOT NULL,
+  ends DATE NOT NULL CHECK (ends >= starts),
+  venue_id INTEGER NOT NULL REFERENCES venues(id),
+  organizer_id INTEGER NOT NULL REFERENCES organizers(id),
+  poster INTEGER NOT NULL CHECK (poster BETWEEN 1 AND 6)
+);
+CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY);

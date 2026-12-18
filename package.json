@@ -1,0 +1,20 @@
+{
+  "name": "forma-exhibitions",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "dev": "node server/index.cjs",
+    "build": "next build",
+    "start": "node server/index.cjs --production",
+    "test": "node --test tests/*.test.cjs",
+    "smoke": "node tests/smoke.cjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "next": "^16.2.1",
+    "pg": "^8.16.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}
